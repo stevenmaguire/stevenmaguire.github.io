@@ -59,7 +59,7 @@ class RemoteData
         }
 
         /*
-         * The feeds below are read from Alfred's v1 APIs (missions, projects
+         * The feeds below are read from the CMS's APIs (missions, projects
          * and the travel log also from collector's older endpoints): each
          * item is mapped into the fields the views use.
          *
@@ -98,7 +98,7 @@ class RemoteData
         while ($pageUrl) {
             $travelLogPage = $this->json($pageUrl, $query, 'travel log');
             $travelLogItems = $travelLogItems->merge(data_get($travelLogPage, 'data', []));
-            // Alfred gives links.next, collector next_page_url: both full URLs, query included.
+            // The CMS gives links.next, collector next_page_url: both full URLs, query included.
             $pageUrl = data_get($travelLogPage, 'links.next') ?? data_get($travelLogPage, 'next_page_url');
             $query = [];
         }
@@ -135,7 +135,7 @@ class RemoteData
             $publications->map(fn ($e) => $this->publication($e))->values()->all()
         );
         // A page whose path ends in .txt (llms.txt) is a plain-text file, written
-        // out exactly as it is in Alfred after the build (PlainTextPages).
+        // out exactly as it is in the CMS after the build (PlainTextPages).
         [$textFiles, $pages] = collect($this->items($channelUrl.'/pages', [], 'pages'))
             ->partition(fn ($p) => str_ends_with($p['path'], '.txt'));
         $currentCollections->set('pages.items', $pages->map(fn ($p) => $this->page($p))->values()->all());
@@ -234,7 +234,7 @@ class RemoteData
     }
 
     /**
-     * A project as the views use it (collector's fields). Alfred's v1 nests
+     * A project as the views use it (collector's fields). The CMS's API nests
      * downloads and refs, and calls primary_url "url".
      */
     protected function openSourceProject(array $p): array
@@ -254,7 +254,7 @@ class RemoteData
     }
 
     /**
-     * A mission as the views use it (collector's fields). Alfred's v1 nests
+     * A mission as the views use it (collector's fields). The CMS's API nests
      * the period, story and valuation, and calls the model "business_model".
      */
     protected function mission(array $m): array
@@ -280,7 +280,7 @@ class RemoteData
     }
 
     /**
-     * A volunteer role from Alfred, as the views use the site's own files.
+     * A volunteer role from the CMS, as the views use the site's own files.
      */
     protected function volunteerRole(array $v): array
     {
@@ -294,7 +294,7 @@ class RemoteData
     }
 
     /**
-     * A theatre production from Alfred, as the views use the site's own files;
+     * A theatre production from the CMS, as the views use the site's own files;
      * its venue comes with it (the place), not from config.php.
      */
     protected function theatreProduction(array $p): array
@@ -322,7 +322,7 @@ class RemoteData
     }
 
     /**
-     * A post from Alfred, as the views use the site's own files: the file
+     * A post from the CMS, as the views use the site's own files: the file
      * name (its date and slug, from which the page's path is made) and the
      * date in Chicago time, so a post keeps the date it was written on.
      */
@@ -342,7 +342,7 @@ class RemoteData
     }
 
     /**
-     * A publication (presentation, training or interview) from Alfred, as the
+     * A publication (presentation, training or interview) from the CMS, as the
      * views use the site's own files: its category, link and audiences, with
      * times in Chicago time, as the files wrote them.
      */
@@ -367,7 +367,7 @@ class RemoteData
     }
 
     /**
-     * A page from Alfred (About, Colophon, Privacy, Terms), served at its
+     * A page from the CMS (About, Colophon, Privacy, Terms), served at its
      * path. The colophon shows the changelog under its text.
      */
     protected function page(array $p): array
@@ -384,7 +384,7 @@ class RemoteData
 
     /**
      * A travel log entry as the views use it: body, created_at, media (URLs)
-     * and tags with "#". Alfred's v1 has published_at, images and tag objects,
+     * and tags with "#". The CMS's API has published_at, images and tag objects,
      * and an entry without a caption has a null body.
      */
     protected function travelLog(array $t): array

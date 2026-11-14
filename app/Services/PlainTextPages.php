@@ -6,7 +6,7 @@ use RuntimeException;
 use TightenCo\Jigsaw\Jigsaw;
 
 /**
- * Writes Alfred's plain-text pages (a path ending in .txt, like llms.txt) to
+ * Writes the CMS's plain-text pages (a path ending in .txt, like llms.txt) to
  * the build exactly as written: no layout, no Markdown rendering, and not in
  * the sitemap. RemoteData collects them.
  */

@@ -77,7 +77,7 @@ return [
         'changelog' => [
             'sort' => '-date',
         ],
-        // About, Colophon, Privacy and Terms, from Alfred: each at its own path.
+        // About, Colophon, Privacy and Terms, from the CMS: each at its own path.
         'pages' => [
             'extends' => '_layouts.markdown',
             'section' => 'content',
@@ -126,7 +126,7 @@ return [
         ],
         'theatre' => [
             'sort' => '-open_date',
-            // The venue comes with each production from Alfred (its place).
+            // The venue comes with each production from the CMS (its place).
             'locationMeta' => fn ($c) => $c->place
                 ? collect($c->place)
                     ->only(['name', 'street_address', 'locality', 'postal_code', 'region', 'country'])
