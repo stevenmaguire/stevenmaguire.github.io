@@ -10,7 +10,7 @@ section: body
     <div class="container">
         <h1>Track Record<span class="dot">.</span></h1>
         <div class="intro-content">
-            <p>I've been building software since 2004. For the last {{ (int) abs(Carbon\Carbon::now()->diffInYears(Carbon\Carbon::now()->setYear(2013))) }} years, I'm focused on digital transformations and profitable turnarounds. I do that by delivering on two things. First, by building healthy, productive technology teams. Second, by deploying smart, reliable software solutions. The teams I build offer stability, continuing education, mentorship, and career tracks. The software I deploy is cost-conscious, solves real problems and promotes self-sufficient productivity.</p>
+            <p>I've been building software since 2004. For the last {{ Carbon\Carbon::now()->year - 2013 }} years, I'm focused on digital transformations and profitable turnarounds. I do that by delivering on two things. First, by building healthy, productive technology teams. Second, by deploying smart, reliable software solutions. The teams I build offer stability, continuing education, mentorship, and career tracks. The software I deploy is cost-conscious, solves real problems and promotes self-sufficient productivity.</p>
             <p>I'm proud of the work I do and my track record proves it produces results. Take a look at some of my case studies to see for yourself.</p>
         </div>
     </div>
