@@ -43,7 +43,11 @@ section: body
         <h2>Presentations</h2>
         @foreach ($presentations as $publication)
         <article>
+        @if($publication->link)
         <h3><a href="{{ $publication->link }}" rel="nofollow">{{ $publication->title }}</a></h3>
+        @else
+        <h3>{{ $publication->title }}</h3>
+        @endif
         {!! $publication->getContent() !!}
         @if(count($publication->audiences))
         <p>Presented to:</p>
@@ -64,7 +68,11 @@ section: body
         <h2>Trainings</h2>
         @foreach ($trainings as $publication)
         <article>
+        @if($publication->link)
         <h3><a href="{{ $publication->link }}" rel="nofollow">{{ $publication->title }}</a></h3>
+        @else
+        <h3>{{ $publication->title }}</h3>
+        @endif
         {!! $publication->getContent() !!}
         @if(count($publication->audiences))
         <p>Published on:</p>
@@ -85,7 +93,11 @@ section: body
         <h2>Interviews</h2>
         @foreach ($interviews as $publication)
         <article>
+        @if($publication->link)
         <h3><a href="{{ $publication->link }}" rel="nofollow">{{ $publication->title }}</a></h3>
+        @else
+        <h3>{{ $publication->title }}</h3>
+        @endif
         {!! $publication->getContent() !!}
         @if(count($publication->audiences))
         <p>Discussed on:</p>
